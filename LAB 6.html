@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<head>
+    <title>Lab 6 - Cat</title>
+</head>
+
+<body>
+    <h1>Cat Facts</h1>
+    <img id="catPicture" src="cat.avif" alt="A cat" width="300">
+
+    <p>
+        <button onclick="loadCatFacts()">Show Cat Facts</button>
+    </p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>factId</th>
+                <th>fact</th>
+            </tr>
+        </thead>
+        <tbody id="factRows"></tbody>
+    </table>
+
+    <script>
+async function loadCatFacts() {
+    try {
+
+        const response = await fetch("https://brianobruno.github.io/cats.json");
+
+        if (!response.ok) {
+            throw new Error("Could not load cat facts.");
+        }
+
+        const data = await response.json();
+        data.facts.sort((a, b) => a.factId - b.factId);
+        const tableBody = document.getElementById("factRows");
+        tableBody.textContent = "";
+
+        for (const fact of data.facts) {
+            const row = tableBody.insertRow();
+            row.insertCell().textContent = fact.factId;
+            row.insertCell().textContent = fact.text;
+        }
+
+        document.getElementById("catPicture").src = data.catPhoto;
+
+    } catch (error) {
+        alert("Could not load the cat facts，please try again.");
+    }
+}
+    </script>
+</body>
+</html> 
