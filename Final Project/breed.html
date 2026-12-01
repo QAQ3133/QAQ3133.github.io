@@ -11,5 +11,25 @@
     <option value="hound">Hound</option>
     <option value="pug">Pug</option>
 </select>
+    <button onclick="showDog()">Show Picture</button>
+    <img id="dogImage" alt="Show Picture" width="300" hidden>
+    <script>
+        async function showDog() {
+    try {
+        const breed = document.getElementById("breed").value;
+        const response = await fetch("https://dog.ceo/api/breed/" + breed + "/images/random");
+        if (!response.ok) {
+            throw new Error("Request failed");
+        }
+        
+        const data = await response.json();
+        const image = document.getElementById("dogImage");
+        image.src = data.message;
+        image.hidden = false;
+    } catch (error) {
+        alert("Could not load a dog picture. Please try again.");
+    }
+}
+    </script>
 </body>
 </html>
