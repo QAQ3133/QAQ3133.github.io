@@ -6,11 +6,23 @@
 <body>
     <h1>Dog Pictures</h1>
     <button onclick="showDog()">Random Dog</button>
-
+    <img id="dogImage" alt="Random dog" width="300" hidden>
     <script>
-        function showDog() {
-            alert("Button works!");
+        async function showDog() {
+    try {
+        const response = await fetch("https://dog.ceo/api/breeds/image/random");
+        if (!response.ok) {
+            throw new Error("Request failed");
         }
+
+        const data = await response.json();
+        const image = document.getElementById("dogImage");
+        image.src = data.message;
+        image.hidden = false;
+    } catch (error) {
+        alert("Could not load a dog picture. Please try again.");
+    }
+}
     </script>
 </body>
 </html>
