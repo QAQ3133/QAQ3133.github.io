@@ -7,7 +7,6 @@ I made this website so users can see a random dog picture or choose a breed to s
 2. Click Find a Dog by Breed to open the second page.
 3. Choose Golden Retriever or Husky, then click Show Picture.
 4. Click Home to return to the home page.
-5. Click Light / Dark to change the color mode. The website remembers your choice when you refresh or switch pages.
 
 ## API
 This website uses the Dog CEO API. No API key is required.
