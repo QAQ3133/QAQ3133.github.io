@@ -24,7 +24,6 @@ The API returns JSON. The message field contains the picture URL.
 - HTML for the two pages.
 - Bootstrap 5.3.3 and CSS for the layout, buttons, and colors.
 - JavaScript and fetch() to get data and display pictures.
-- localStorage to save the color mode.
 - GitHub Pages to publish the website.
 
 ## Error Handling
